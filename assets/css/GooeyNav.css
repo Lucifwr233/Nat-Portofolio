@@ -168,57 +168,89 @@
   }
 }
 
+/* Hide mobile "Other" button on desktop */
+.gooey-nav__item--more {
+  display: none;
+}
+
 @media (max-width: 768px) {
   .gooey-nav-wrapper {
-    bottom: 12px;
+    bottom: 14px;
     max-width: calc(100vw - 16px);
   }
   .gooey-nav {
-    --gn-pad: 4px;
-    --gn-gap: 2px;
-    --gn-x: 10px;
-    --gn-y: 6px;
-    --gn-font: 12px;
+    --gn-pad: 5px;
+    --gn-gap: 4px;
+    --gn-x: 12px;
+    --gn-y: 8px;
+    --gn-font: 13px;
   }
   .gooey-nav__link {
-    gap: 4px;
-  }
-  .gooey-nav__label {
-    display: inline;
+    gap: 6px;
   }
 }
 
 @media (max-width: 640px) {
   .gooey-nav-wrapper {
-    bottom: 10px;
-    max-width: calc(100vw - 12px);
+    bottom: 16px;
+    max-width: calc(100vw - 20px);
   }
+
+  /* Collapsed mobile mode: show only Home, Projects, and Other at comfortable size */
   .gooey-nav {
-    --gn-pad: 4px;
-    --gn-gap: 2px;
-    --gn-x: 8px;
-    --gn-y: 5px;
-    --gn-font: 10px;
+    --gn-pad: 6px;
+    --gn-gap: 4px;
+    --gn-x: 15px;
+    --gn-y: 9px;
+    --gn-font: 13.5px;
+    transition: border-radius 0.25s ease, padding 0.25s ease;
   }
-  .gooey-nav__link {
-    flex-direction: column;
-    justify-content: center;
-    gap: 2px;
-    line-height: 1.1;
+
+  .gooey-nav:not(.gooey-nav--expanded) .gooey-nav__item--extra {
+    display: none !important;
   }
-  .gooey-nav__icon svg,
-  .gooey-nav__icon i {
-    font-size: 1.45em;
+
+  .gooey-nav:not(.gooey-nav--expanded) .gooey-nav__item--more {
+    display: flex !important;
+  }
+
+  /* Expanded mobile mode: show all 6 items in a clean 3x2 grid */
+  .gooey-nav.gooey-nav--expanded {
+    --gn-pad: 8px;
+    --gn-gap: 6px;
+    --gn-x: 12px;
+    --gn-y: 8px;
+    --gn-font: 13px;
+    border-radius: 26px;
+  }
+
+  .gooey-nav.gooey-nav--expanded .gooey-nav__item--extra {
+    display: flex !important;
+  }
+
+  .gooey-nav.gooey-nav--expanded .gooey-nav__item--more {
+    display: none !important;
+  }
+
+  .gooey-nav.gooey-nav--expanded .gooey-nav__list {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    gap: var(--gn-gap);
+    justify-items: center;
+    align-items: center;
   }
 }
 
 @media (max-width: 380px) {
   .gooey-nav {
-    --gn-pad: 3px;
-    --gn-gap: 1px;
-    --gn-x: 6px;
-    --gn-y: 5px;
-    --gn-font: 9.5px;
+    --gn-x: 12px;
+    --gn-y: 8px;
+    --gn-font: 12.5px;
+  }
+  .gooey-nav.gooey-nav--expanded {
+    --gn-x: 9px;
+    --gn-y: 7px;
+    --gn-font: 12px;
   }
 }
 

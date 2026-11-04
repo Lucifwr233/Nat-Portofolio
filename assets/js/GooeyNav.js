@@ -272,10 +272,16 @@ void main() {
     overlay.setAttribute('aria-hidden', 'true');
     stage.appendChild(overlay);
 
+    const moreIndex = items.length;
+    let isExpanded = false;
+    let collapseTimer = 0;
+    const isMobileNav = () => window.innerWidth <= 640;
+    const getVisualIndex = idx => (isMobileNav() && !isExpanded && idx >= 2 ? moreIndex : idx);
+
     const renderItems = (isInteractive) => {
-      return items.map((item, index) => {
+      const elements = items.map((item, index) => {
         const li = document.createElement('li');
-        li.className = 'gooey-nav__item';
+        li.className = `gooey-nav__item ${index >= 2 ? 'gooey-nav__item--extra' : 'gooey-nav__item--primary'}`;
         if (isInteractive) {
           li.setAttribute('data-gooey-index', index);
           if (index === current) li.setAttribute('data-active', '');
@@ -309,6 +315,32 @@ void main() {
         }
         return li;
       });
+
+      // Add "Other" expand item for mobile
+      const moreLi = document.createElement('li');
+      moreLi.className = 'gooey-nav__item gooey-nav__item--more';
+      const moreInner = `<span class="gooey-nav__icon"><i class="las la-th-large"></i></span><span class="gooey-nav__label">Other</span>`;
+      if (isInteractive) {
+        moreLi.setAttribute('data-gooey-index', moreIndex);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'gooey-nav__link';
+        btn.innerHTML = moreInner;
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          setExpanded(true);
+        });
+        moreLi.appendChild(btn);
+      } else {
+        const span = document.createElement('span');
+        span.className = 'gooey-nav__link';
+        span.innerHTML = moreInner;
+        moreLi.appendChild(span);
+      }
+      elements.push(moreLi);
+
+      return elements;
     };
 
     renderItems(true).forEach(li => list.appendChild(li));
@@ -417,7 +449,7 @@ void main() {
 
     const shape = (index, amount) => {
       const rect = rects[index];
-      if (!rect || amount <= 0.002) return null;
+      if (!rect || rect.w < 1 || rect.h < 1 || amount <= 0.002) return null;
       const h = rect.h * Math.min(1.08, 0.42 + 0.58 * Math.sqrt(Math.max(0, amount)));
       const w = Math.max(h, rect.w * Math.max(0, amount) ** 0.75);
       return { x: rect.x + rect.w / 2 - w / 2, y: rect.y + rect.h / 2 - h / 2, w, h };
@@ -720,9 +752,10 @@ void main() {
     };
 
     const updateDOMActive = (index) => {
+      const visualIdx = getVisualIndex(index);
       Array.from(list.children).forEach((li, idx) => {
         const link = li.querySelector('.gooey-nav__link');
-        if (idx === index) {
+        if (idx === visualIdx) {
           li.setAttribute('data-active', '');
           link?.setAttribute('aria-current', 'page');
         } else {
@@ -732,13 +765,41 @@ void main() {
       });
     };
 
+    const setExpanded = (expand) => {
+      clearTimeout(collapseTimer);
+      if (isExpanded === expand) return;
+      isExpanded = expand;
+      nav.classList.toggle('gooey-nav--expanded', isExpanded);
+      hover.index = -1;
+      measure();
+      const visualIdx = getVisualIndex(current);
+      updateDOMActive(current);
+      settle(visualIdx);
+    };
+
     const select = (index, userInitiated = false) => {
-      if (index === current && !userInitiated) return;
+      clearTimeout(collapseTimer);
+      const wasSame = index === current;
       current = index;
+      const visualIdx = getVisualIndex(index);
       updateDOMActive(index);
-      go(index, true);
+      if (!wasSame || visualIdx !== target) {
+        go(visualIdx, true);
+      }
       if (userInitiated) {
         onChange?.(index, items[index]);
+        if (isMobileNav() && isExpanded) {
+          collapseTimer = setTimeout(() => {
+            setExpanded(false);
+          }, 520);
+        }
+      }
+    };
+
+    const onOutsidePointer = (event) => {
+      if (!isExpanded) return;
+      if (!nav.contains(event.target)) {
+        setExpanded(false);
       }
     };
 
@@ -747,7 +808,7 @@ void main() {
       if (!item || !list.contains(item)) return;
       const index = Number(item.dataset.gooeyIndex);
       const rect = rects[index];
-      if (!rect) return;
+      if (!rect || rect.w < 1) return;
       if (hover.alpha < 0.01) {
         hover.x = rect.x + rect.w / 2;
         hover.y = rect.y + rect.h / 2;
@@ -764,8 +825,14 @@ void main() {
     };
 
     const resizeObserver = new ResizeObserver(() => {
+      if (!isMobileNav() && isExpanded) {
+        isExpanded = false;
+        nav.classList.remove('gooey-nav--expanded');
+      }
       measure();
-      if (!drops.length) settle(target < 0 ? current : target);
+      const visualIdx = getVisualIndex(current);
+      updateDOMActive(current);
+      if (!drops.length) settle(visualIdx);
       else render();
     });
     resizeObserver.observe(stage);
@@ -773,23 +840,27 @@ void main() {
 
     list.addEventListener('pointerover', onOver);
     list.addEventListener('pointerleave', onLeave);
+    document.addEventListener('pointerdown', onOutsidePointer);
 
     measure();
-    settle(current);
+    updateDOMActive(current);
+    settle(getVisualIndex(current));
     document.fonts?.ready?.then(() => {
       if (disposed) return;
       measure();
-      if (!drops.length) settle(target < 0 ? current : target);
+      if (!drops.length) settle(getVisualIndex(current));
     });
 
     return {
       select,
       destroy: () => {
         disposed = true;
+        clearTimeout(collapseTimer);
         cancelAnimationFrame(raf);
         resizeObserver.disconnect();
         list.removeEventListener('pointerover', onOver);
         list.removeEventListener('pointerleave', onLeave);
+        document.removeEventListener('pointerdown', onOutsidePointer);
         if (gl && pipeline) {
           gl.deleteBuffer(pipeline.buffer);
           gl.deleteProgram(pipeline.program);
