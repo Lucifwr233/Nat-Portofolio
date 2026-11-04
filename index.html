@@ -11,66 +11,32 @@
   <link rel="stylesheet" href="./assets/css/aos.css" />
   <link rel="stylesheet" href="./assets/css/line-awesome.min.css" />
   <link rel="stylesheet" href="./assets/css/style.css" />
+  <link rel="stylesheet" href="./assets/css/GooeyNav.css" />
+  <link rel="stylesheet" href="./assets/css/Lanyard.css" />
 </head>
 
-<body data-bs-spy="scroll" data-bs-target=".navbar">
-  <!-- NAVBAR -->
-  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
-    <div class="container flex-lg-column">
-      <a class="navbar-brand mx-lg-auto mb-lg-4" href="#">
-        <span class="h3 fw-bold d-block d-lg-none">nthaditya</span>
-        <img src="./assets/images/13(compressed).jpg" class="d-none d-lg-block rounded-circle" alt="" />
-      </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav ms-auto flex-lg-column text-lg-center">
-          <li class="nav-item">
-            <a class="nav-link" href="#home">Home</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#work">Projects</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#publication">Publication</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#about">About</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#document">Document</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#contact">Contact</a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </nav>
-  <!-- //NAVBAR -->
+<body>
+  <!-- GOOEY NAV (FLOATING BOTTOM DOCK) -->
+  <div id="gooey-nav-container" class="gooey-nav-wrapper"></div>
+  <!-- //GOOEY NAV -->
 
   <!-- CONTENT WRAPPER -->
   <div id="content-wrapper">
     <!-- HOME -->
     <section id="home" class="full-height px-lg-5">
       <div class="container">
-        <div class="row">
+        <div class="row align-items-center gy-4">
 
-          <div class="col-md-6" data-aos="fade-up" id="profile-header">
-            <div class="card-custom rounded-4 bg-base shadow-effect">
-              <div class="card-custom-content p-1">
-
-                <div class="card-custom-image rounded-4">
-                  <img src="./assets/images/13(compressed).jpg" alt="" />
-                </div>
-
-              </div>
+          <!-- 3D Lanyard on Left (hanging from top of window, without border) -->
+          <div class="col-lg-5 col-md-5" data-aos="fade-up" id="profile-header">
+            <div class="lanyard-scene-wrapper">
+              <div class="lanyard-top-pin"></div>
+              <div id="lanyard-container" class="lanyard-wrapper"></div>
             </div>
           </div>
 
-          <div class="col-lg-10">
+          <!-- Text Intro on Right -->
+          <div class="col-lg-7 col-md-7">
             <h1 class="display-4 fw-bold" data-aos="fade-up" id="profile-name">
               Natasya <span class="text-brand">Aditiya </span>
             </h1>
@@ -88,6 +54,7 @@
                 class="btn btn-brand me-3 mt-3" target="_blank">Get Full CV</a>
             </div>
           </div>
+
         </div>
       </div>
     </section>
@@ -628,6 +595,10 @@
 
   <script src="./assets/js/bootstrap.bundle.min.js"></script>
   <script src="./assets/js/aos.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+  <script src="./assets/js/profile-image.js"></script>
+  <script src="./assets/js/Lanyard.js"></script>
+  <script src="./assets/js/GooeyNav.js"></script>
   <script src="./assets/js/main.js"></script>
 </body>
 
