@@ -1,0 +1,27 @@
+.sling-button {
+ --sl-size:56px; --sl-svg:80px; --sl-pad:var(--ink); --sl-icon:var(--bg);
+ --sl-accent:var(--accent); --sl-well:var(--surface); --sl-band:var(--muted);
+ --sl-stroke:3px; --sl-dot:8px; --sl-ease-out:cubic-bezier(.23,1,.32,1);
+ position:relative; display:inline-block; width:var(--sl-size); height:var(--sl-size);
+ flex-shrink:0;
+}
+.sling-button__fx { position:absolute; inset:50% auto auto 50%; width:var(--sl-svg); height:var(--sl-svg); margin:calc(var(--sl-svg) / -2); overflow:visible; pointer-events:none; }
+.sling-button__well { fill:var(--sl-well); stroke:color-mix(in srgb,var(--sl-pad) 9%,transparent); transition:fill 200ms ease; }
+.sling-button[data-sent] .sling-button__well { fill:var(--sl-accent); }
+.sling-button__band,.sling-button__arc { fill:none; stroke:var(--sl-band); stroke-width:var(--sl-stroke); stroke-linecap:round; transition:stroke-width 160ms var(--sl-ease-out); }
+.sling-button__band--hot,.sling-button__arc { stroke:var(--sl-accent); }
+.sling-button__arc { opacity:0; }
+.sling-button[data-armed] :is(.sling-button__band,.sling-button__arc) { stroke-width:4.5px; }
+.sling-button__move { position:absolute; inset:0; }
+.sling-button__pad { position:relative; display:block; width:100%; height:100%; margin:0; padding:0; border:0; border-radius:50%; background:none; cursor:grab; outline:none; touch-action:none; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent; }
+.sling-button__pad:focus-visible { outline:2px solid var(--sl-accent); outline-offset:10px; }
+.sling-button__pad::after { content:''; position:absolute; inset:-6px; border-radius:50%; }
+.sling-button__pad[data-held] { cursor:grabbing; }
+.sling-button__face { display:flex; align-items:center; justify-content:center; width:100%; height:100%; border-radius:50%; background:var(--sl-pad); color:var(--sl-icon); box-shadow:0 1px 3px #0003,0 5px 12px -4px #0004; transition:transform 160ms var(--sl-ease-out); }
+.sling-button__pad[data-held] .sling-button__face { transform:scale(.97); }
+.sling-button[data-armed] .sling-button__face { transform:scale(1.04); }
+@media(hover:hover) { .sling-button__pad:not([data-held]):hover .sling-button__face { transform:scale(1.02); } }
+.sling-button__icon { display:inline-flex; }
+.sling-button__dot { position:absolute; top:50%; left:50%; width:8px; height:8px; margin:-4px; border-radius:50%; background:var(--sl-accent); opacity:0; pointer-events:none; }
+.sling-button__sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
+@media(prefers-reduced-motion:reduce) { .sling-button__face { transform:none!important; transition:none; } }

@@ -316,20 +316,23 @@ void main() {
         return li;
       });
 
-      // Add "Other" expand item for mobile
+      // Add a More button for the additional mobile navigation links.
       const moreLi = document.createElement('li');
       moreLi.className = 'gooey-nav__item gooey-nav__item--more';
-      const moreInner = `<span class="gooey-nav__icon"><i class="las la-th-large"></i></span><span class="gooey-nav__label">Other</span>`;
+      const moreInner = `<span class="gooey-nav__icon"><i class="las la-th-large"></i></span><span class="gooey-nav__label">More</span>`;
       if (isInteractive) {
         moreLi.setAttribute('data-gooey-index', moreIndex);
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'gooey-nav__link';
+        btn.setAttribute('aria-expanded', 'false');
+        btn.setAttribute('aria-label', 'More navigation links');
         btn.innerHTML = moreInner;
         btn.addEventListener('click', (e) => {
           e.preventDefault();
           e.stopPropagation();
           setExpanded(true);
+          list.querySelector('.gooey-nav__item--extra a')?.focus({ preventScroll: true });
         });
         moreLi.appendChild(btn);
       } else {
@@ -769,6 +772,7 @@ void main() {
       clearTimeout(collapseTimer);
       if (isExpanded === expand) return;
       isExpanded = expand;
+      list.querySelector('.gooey-nav__item--more button')?.setAttribute('aria-expanded', String(expand));
       nav.classList.toggle('gooey-nav--expanded', isExpanded);
       hover.index = -1;
       measure();
@@ -778,7 +782,7 @@ void main() {
     };
 
     const select = (index, userInitiated = false) => {
-      clearTimeout(collapseTimer);
+      if (userInitiated) clearTimeout(collapseTimer);
       const wasSame = index === current;
       current = index;
       const visualIdx = getVisualIndex(index);
@@ -801,6 +805,12 @@ void main() {
       if (!nav.contains(event.target)) {
         setExpanded(false);
       }
+    };
+
+    const onKeyDown = event => {
+      if (event.key !== 'Escape' || !isExpanded) return;
+      setExpanded(false);
+      list.querySelector('.gooey-nav__item--more button')?.focus({ preventScroll: true });
     };
 
     const onOver = event => {
@@ -838,6 +848,7 @@ void main() {
     resizeObserver.observe(stage);
     resizeObserver.observe(list);
 
+    nav.addEventListener('keydown', onKeyDown);
     list.addEventListener('pointerover', onOver);
     list.addEventListener('pointerleave', onLeave);
     document.addEventListener('pointerdown', onOutsidePointer);
@@ -853,11 +864,26 @@ void main() {
 
     return {
       select,
+      setTheme: ({ theme: nextTheme, color: nextColor, activeTextColor: nextInk, colors: nextColors = [] }) => {
+        const nextPalette = nextTheme === 'light' ? 'light' : 'dark';
+        const nextPill = nextColor || PILLS[nextPalette].color;
+        for (const [key, value] of Object.entries(THEMES[nextPalette])) nav.style.setProperty(key, value);
+        nav.style.setProperty('--gn-pill', nextPill);
+        nav.style.setProperty('--gn-active-ink', nextInk || contrastInk(parse(nextPill)));
+        settings.pillRgb = parse(nextPill);
+        settings.tints = nextColors.map(parse);
+        settings.hoverRgb = parse(PILLS[nextPalette].hover);
+        settings.shadow = PILLS[nextPalette].shadow;
+        for (const drop of drops) drop.tint = settings.pillRgb;
+        render();
+        wake();
+      },
       destroy: () => {
         disposed = true;
         clearTimeout(collapseTimer);
         cancelAnimationFrame(raf);
         resizeObserver.disconnect();
+        nav.removeEventListener('keydown', onKeyDown);
         list.removeEventListener('pointerover', onOver);
         list.removeEventListener('pointerleave', onLeave);
         document.removeEventListener('pointerdown', onOutsidePointer);

@@ -933,6 +933,14 @@ if (foilStrength > 0.0) {
     let hovering = false;
     let press = null;
     let imageToken = 0;
+    let resolveReady;
+    let rejectReady;
+    let portraitReady = false;
+    let portraitPending = false;
+    const ready = new Promise((resolve, reject) => {
+      resolveReady = resolve;
+      rejectReady = reject;
+    });
     const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
     const paintFaces = () => {
@@ -1068,13 +1076,30 @@ if (foilStrength > 0.0) {
           loadImage(imageCache, s.strapImage)
         ]).then(([front, back, strap]) => {
           if (!alive || token !== imageToken) return;
+          if (!front) {
+            rejectReady(new Error('The lanyard portrait could not be loaded.'));
+            return;
+          }
+          // Reject unsafe local-file textures before hiding the static fallback.
+          try {
+            const probe = document.createElement('canvas');
+            probe.width = probe.height = 1;
+            const context = probe.getContext('2d');
+            context.drawImage(front, 0, 0, 1, 1);
+            context.getImageData(0, 0, 1, 1);
+          } catch (error) {
+            rejectReady(error);
+            return;
+          }
           images.front = front;
           images.back = back;
           images.strap = strap;
           apply();
           paintFaces();
           repaintStrap();
-        });
+          portraitPending = true;
+          start();
+        }).catch(rejectReady);
       }
       const faceKey = `${layoutKey}|${s.cardColor}|${s.imageFit}`;
       if (faceKey !== applied.faceKey) paintFaces();
@@ -1194,6 +1219,10 @@ if (foilStrength > 0.0) {
       cardGroup.quaternion.copy(sim.body.quaternion);
       updateBand();
       renderer.render(scene, camera);
+      if (portraitPending && !portraitReady && !renderer.getContext().isContextLost()) {
+        portraitReady = true;
+        resolveReady();
+      }
     };
 
     const getPhysics = () => {
@@ -1372,6 +1401,7 @@ if (foilStrength > 0.0) {
     resize();
 
     return {
+      ready,
       apply,
       destroy: () => {
         alive = false;
