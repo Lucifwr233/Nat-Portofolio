@@ -6,8 +6,25 @@ document.addEventListener('DOMContentLoaded', () => {
   const portrait = document.getElementById('profile-header');
   if (lanyardContainer && typeof window.createLanyard === 'function' && window.THREE && !reducedMotion.matches) {
     let lanyard;
+    const sceneWrapper = lanyardContainer.closest('.lanyard-scene-wrapper');
+    const sizeStage = () => {
+      const box = sceneWrapper.getBoundingClientRect();
+      const hero = document.getElementById('home').getBoundingClientRect();
+      // Keep the anchor in its hero column while the canvas covers the full page width.
+      lanyardContainer.style.setProperty('--lanyard-left', -box.left + 'px');
+      lanyardContainer.style.setProperty('--lanyard-top', -(box.top + window.scrollY) + 'px');
+      lanyardContainer.style.setProperty('--lanyard-width', document.documentElement.clientWidth + 'px');
+      lanyardContainer.style.setProperty('--lanyard-height', Math.max(window.innerHeight, hero.bottom + window.scrollY + 120) + 'px');
+    };
+    sizeStage();
+    const stageObserver = new ResizeObserver(sizeStage);
+    stageObserver.observe(sceneWrapper);
+    window.addEventListener('resize', sizeStage);
+    document.fonts.ready.then(sizeStage);
     const showStaticPortrait = () => {
       portrait.classList.remove('has-lanyard');
+      stageObserver.disconnect();
+      window.removeEventListener('resize', sizeStage);
       if (lanyard) lanyard.destroy();
       lanyard = null;
       lanyardContainer.replaceChildren();

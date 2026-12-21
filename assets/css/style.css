@@ -336,8 +336,8 @@ p+p {
 
 .hero-visual {
   height:490px!important;
-  isolation:isolate;
-  z-index:1!important;
+  isolation:auto;
+  z-index:30!important;
 }
 
 .hero-visual .lanyard-scene-wrapper {
@@ -348,10 +348,12 @@ p+p {
 
 .hero-visual .lanyard-wrapper {
   position:absolute;
-  inset:0;
+  inset:auto;
   transform:none;
-  width:100%;
-  height:100%;
+  left:var(--lanyard-left, 0px);
+  top:var(--lanyard-top, 0px);
+  width:var(--lanyard-width, 100%);
+  height:var(--lanyard-height, 100%);
   z-index:2;
 }
 
@@ -827,8 +829,8 @@ p+p {
   font-size:23px;
   width:40px;
   height:40px;
-  background:#252d39;
-  border-radius:6px;
+  background:transparent;
+  border-radius:0;
   display:grid;
   place-items:center;
   flex-shrink:0;
@@ -1577,7 +1579,7 @@ html[data-theme="light"] .count { color: #42546d; border-color: #b1bac7; }
 html[data-theme="light"] .research-card { background: linear-gradient(140deg, #ffffff, #e8edf3); }
 html[data-theme="light"] .badge { border-color: #a1aec0; }
 html[data-theme="light"] .about-intro { color: #394556; }
-html[data-theme="light"] .education-symbol { background: #dfe6ef; }
+
 html[data-theme="light"] .skills-panel { border-color: #c5ccd7; background: #edf1f6; }
 html[data-theme="light"] .credential-issuer { color: #4b5c73; }
 html[data-theme="light"] .contact-panel {
@@ -1726,3 +1728,6 @@ html:not([data-theme="light"]) :is(.brand-github,.brand-capcut,.brand-mysql,.bra
   background:var(--line);
 }
 .button-primary:hover { background:#577ab0; color:#fff; }
+
+.education-symbol img { width:100%; height:100%; object-fit:contain; }
+.education-symbol { padding:3px; }
