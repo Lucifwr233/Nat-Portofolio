@@ -105,7 +105,7 @@
 }
 
 .gooey-nav__item[data-active] .gooey-nav__link {
-  color: var(--gn-ink);
+  color: var(--gn-active-ink);
 }
 
 .gooey-nav__link:focus-visible {
@@ -254,3 +254,5 @@
   }
 }
 
+
+.gooey-nav__item[data-active] .gooey-nav__link:hover { color:var(--gn-active-ink); }

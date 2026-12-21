@@ -1,605 +1,428 @@
 <!DOCTYPE html>
 <html lang="en">
-
-<head>
-  <meta charset="UTF-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>nthaditya</title>
-  <link rel="icon" type="image/x-icon" href="/assets/images/favicon.png">
-  <link rel="stylesheet" href="./assets/css/bootstrap.min.css" />
-  <link rel="stylesheet" href="./assets/css/aos.css" />
-  <link rel="stylesheet" href="./assets/css/line-awesome.min.css" />
-  <link rel="stylesheet" href="./assets/css/style.css" />
-  <link rel="stylesheet" href="./assets/css/GooeyNav.css" />
-  <link rel="stylesheet" href="./assets/css/Lanyard.css" />
-</head>
-
-<body>
-  <!-- GOOEY NAV (FLOATING BOTTOM DOCK) -->
-  <div id="gooey-nav-container" class="gooey-nav-wrapper"></div>
-  <!-- //GOOEY NAV -->
-
-  <!-- CONTENT WRAPPER -->
-  <div id="content-wrapper">
-    <!-- HOME -->
-    <section id="home" class="full-height px-lg-5">
-      <div class="container">
-        <div class="row align-items-center gy-4">
-
-          <!-- 3D Lanyard on Left (hanging from top of window, without border) -->
-          <div class="col-lg-5 col-md-5" data-aos="fade-up" id="profile-header">
-            <div class="lanyard-scene-wrapper">
-              <div class="lanyard-top-pin"></div>
-              <div id="lanyard-container" class="lanyard-wrapper"></div>
-            </div>
-          </div>
-
-          <!-- Text Intro on Right -->
-          <div class="col-lg-7 col-md-7">
-            <h1 class="display-4 fw-bold" data-aos="fade-up" id="profile-name">
-              Natasya <span class="text-brand">Aditiya </span>
-            </h1>
-            <div>
-              <p class="lead mt-2 mb-4" data-aos="fade-up" data-aos-delay="300" id="profile-desc">
-                Information Systems |
-                ERP Developer |
-                Content & Social Media Designer |
-                PHP, MySQL, Python, Data Science, Game Development
-              </p>
-            </div>
-            <div data-aos="fade-up" data-aos-delay="600" id="profile-btn">
-              <a href="#work" class="btn btn-brand me-3 mt-3">Explore My Project</a>
-              <a href="https://drive.google.com/file/d/1Bm3NT-vpC26APQKmbOg4Qx197AxIVfSe/view?usp=sharing"
-                class="btn btn-brand me-3 mt-3" target="_blank">Get Full CV</a>
-            </div>
-          </div>
-
-        </div>
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="#20242f" name="theme-color"/>
+  <script src="assets/js/theme.js"></script>
+  <title>Natasya Aditiya — ERP Developer &amp; Information Systems</title>
+  <meta content="Natasya Aditiya is an ERP developer working with enterprise systems, CEISA integrations, and SQL databases. Explore professional experience, web projects, game development, and published research." name="description"/>
+  <meta content="website" property="og:type"/>
+  <meta content="Natasya Aditiya — ERP Developer" property="og:title"/>
+  <meta content="Practical systems. Thoughtful solutions. ERP development, web applications, and research by Natasya Aditiya." property="og:description"/>
+  <meta content="https://nadit.my.id/" property="og:url"/>
+  <meta content="https://nadit.my.id/assets/images/card-profile.jpg" property="og:image"/>
+  <link href="https://nadit.my.id/" rel="canonical"/>
+  <link href="assets/images/favicon.png" rel="icon"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&amp;family=DM+Sans:wght@400;450;500;550;600;650;700&amp;display=swap" rel="stylesheet"/>
+  <link href="assets/css/line-awesome.min.css" rel="stylesheet"/>
+  <link href="assets/css/GooeyNav.css" rel="stylesheet"/>
+  <link href="assets/css/Lanyard.css" rel="stylesheet"/>
+  <link href="assets/css/style.css" rel="stylesheet"/>
+  <script defer="" src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js">
+  </script>
+  <script defer="" src="assets/js/profile-image.js"></script>
+  <script defer="" src="assets/js/Lanyard.js">
+  </script>
+  <script defer="" src="assets/js/GooeyNav.js">
+  </script>
+  <link rel="stylesheet" href="assets/css/activity.css"/>
+  <script defer src="assets/js/activity-data.js"></script>
+  <script defer src="assets/js/activity.js"></script>
+  <script defer src="assets/js/squish-switch.js"></script>
+  <script defer src="assets/js/sling-button.js"></script>
+  <link rel="stylesheet" href="assets/css/sling-button.css"/>
+  <link rel="stylesheet" href="assets/css/squish-switch.css"/>
+  <script defer="" src="assets/js/main.js">
+  </script>
+ </head>
+ <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+   <div class="header-right">
+    <span class="squish-switch-root">
+     <button class="squish-switch" id="theme-toggle" type="button" role="switch" aria-label="Dark mode" aria-checked="false" hidden>
+      <span class="squish-switch__track"><span class="squish-switch__thumb" aria-hidden="true">
+        <svg class="switch-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        <svg class="switch-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.7 13.2A9 9 0 0 1 10.8 3.3a9 9 0 1 0 9.9 9.9Z"/></svg>
+       </span></span>
+     </button>
+    </span>
+   </div>
+  </header>
+  <main id="main">
+   <section aria-labelledby="hero-title" class="hero wrap" id="home">
+    <div class="hero-copy">
+     <h1 id="hero-title">NATASYA <span>ADITIYA</span></h1>
+     <p class="hero-role">ERP Developer</p>
+     <p class="hero-description">An <strong>ERP Developer</strong> turning complex workflows into useful software. I work across enterprise systems, customs integrations, and databases&mdash;with a creative side in games and design.</p>
+     <div class="hero-actions">
+      <a class="button button-primary" href="#work">View projects</a>
+      <a class="button button-outline" href="https://drive.google.com/file/d/1Bm3NT-vpC26APQKmbOg4Qx197AxIVfSe/view?usp=sharing" rel="noopener noreferrer" target="_blank">View my CV</a>
+     </div>
+    </div>
+    <div class="hero-visual" id="profile-header">
+     <div class="lanyard-scene-wrapper">
+      <div aria-hidden="true" class="lanyard-top-pin">
       </div>
-    </section>
-    <!-- //HOME -->
-
-    <!-- PROJECTS -->
-    <section id="work" class="full-height px-lg-5">
-      <div class="container">
-        <div class="row pb-4" data-aos="fade-up">
-          <div class="col-lg-8">
-            <h6 class="text-brand">PROJECT</h6>
-            <h1>My Recent Projects</h1>
-          </div>
-        </div>
-
-        <div class="row gy-4">
-          <div class="col-md-6" data-aos="fade-up">
-            <div class="card-custom rounded-4 bg-base shadow-effect">
-              <div class="card-custom-image rounded-4">
-                <img class="rounded-4" src="./assets/images/mbg-glentengan.png" alt="" />
-              </div>
-              <div class="card-custom-content p-4">
-                <h4>MBG Nutrition Portal & Kitchen Management System</h4>
-                <p>(Programmer)</p>
-                <p>A cloud-based web app for the National Free Nutritious Meal Program (MBG), featuring public nutrition
-                  transparency, kitchen management dashboard, and dynamic QR code generation powered by Google Apps
-                  Script.</p>
-                <a href="https://script.google.com/macros/s/AKfycby39Krv7VX9cvBq8WIiiNxrr-J0KeAnOMlJ6pDFw7S_iKogv4neDURJRklzqwAgUHwN/exec"
-                  class="link-custom" target="_blank">Click Here
-                  !</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-6" data-aos="fade-up">
-            <div class="card-custom rounded-4 bg-base shadow-effect">
-              <div class="card-custom-image rounded-4">
-                <img class="rounded-4" src="./assets/images/monkey(compressed).jpg" alt="" />
-              </div>
-              <div class="card-custom-content p-4">
-                <h4>Monkey Banana Survival Game</h4>
-                <p>(Programmer)</p>
-                <p>2D Platformer game that narrates the journey of a monkey named Kora</p>
-                <a href="https://iicteam.itch.io/monkey-bananas-survival" class="link-custom" target="_blank">Click Here
-                  !</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-6" data-aos="fade-up">
-            <div class="card-custom rounded-4 bg-base shadow-effect">
-              <div class="card-custom-image rounded-4">
-                <img class="rounded-4" src="./assets/images/indi.png" alt="" />
-              </div>
-              <div class="card-custom-content p-4">
-                <h4>INDI.id</h4>
-                <p>(Programmer)</p>
-                <p>Intellegent Disability to Prevent Sexual Violence</p>
-                <a href="https://indiid.netlify.app/" class="link-custom" target="_blank">Click Here !</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-6" data-aos="fade-up" data-aos-delay="300">
-            <div class="card-custom rounded-4 bg-base shadow-effect">
-              <div class="card-custom-image rounded-4">
-                <img class="rounded-4" src="./assets/images/thetitipstore.png" alt="" />
-              </div>
-              <div class="card-custom-content p-4">
-                <h4>The Titip Store</h4>
-                <p>(Programmer)</p>
-                <p>Tempat Jual Titip Terpecaya</p>
-                <a href="https://thetitipstore.netlify.app/" target="_blank" class="link-custom">Click Here !</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-6" data-aos="fade-up">
-            <div class="card-custom rounded-4 bg-base shadow-effect">
-              <div class="card-custom-image rounded-4">
-                <img class="rounded-4" src="./assets/images/calculator.png" alt="" />
-              </div>
-              <div class="card-custom-content p-4">
-                <h4>Simple Calculator</h4>
-                <p>(Programmer)</p>
-                <p>Simple Calculator With History</p>
-                <a href="https://calculatorsimple1.netlify.app/" target="_blank" class="link-custom">Click Here !</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-6" data-aos="fade-up" data-aos-delay="300">
-            <div class="card-custom rounded-4 bg-base shadow-effect">
-              <div class="card-custom-image rounded-4">
-                <img class="rounded-4" src="./assets/images/socialcredit.png" alt="" />
-              </div>
-              <div class="card-custom-content p-4">
-                <h4>Social Credit Generator</h4>
-                <p>(Programmer)</p>
-                <p>Need Some Social Credit?</p>
-                <a href="https://socialcreditgenerator.netlify.app/" target="_blank" class="link-custom">Click Here
-                  !</a>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div aria-label="Interactive portrait card of Natasya Aditiya" class="lanyard-wrapper" id="lanyard-container" role="img">
       </div>
-    </section>
-    <!-- //PROJECTS -->
-
-    <!-- PROJECTS -->
-    <section id="work" class="full-height px-lg-5">
-      <div class="container">
-        <div class="row pb-4" data-aos="fade-up">
-          <div class="col-lg-8">
-            <h6 class="text-brand">DESIGN PROJECT</h6>
-            <h1>Design Projects</h1>
-          </div>
-        </div>
-
-        <div class="row gy-4">
-
-          <div class="col-md-6" data-aos="fade-up">
-            <div class="card-custom rounded-4 bg-base shadow-effect">
-              <div class="card-custom-image rounded-4">
-                <img class="rounded-4" src="./assets/images/design-project/p6.png" alt="" />
-              </div>
-              <div class="card-custom-content p-4">
-                <h4>Feed Design For KKN </h4>
-                <p>Instagram Feed Design For KKN Tematik Bulung Cangkring</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-6" data-aos="fade-up">
-            <div class="card-custom rounded-4 bg-base shadow-effect">
-              <div class="card-custom-image rounded-4">
-                <img class="rounded-4" src="./assets/images/design-project/p5.png" alt="" />
-              </div>
-              <div class="card-custom-content p-4">
-                <h4>Organisation Stucture Design Feed</h4>
-                <p>Stucture Design Feed For HIMPRO Sistem Informasi UMK 2024</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-6" data-aos="fade-up">
-            <div class="card-custom rounded-4 bg-base shadow-effect">
-              <div class="card-custom-image rounded-4">
-                <img class="rounded-4" src="./assets/images/design-project/p1.png" alt="" />
-              </div>
-              <div class="card-custom-content p-4">
-                <h4>AKC Event</h4>
-                <p>Gathering Event and Buka Bersama Event for AKC Community</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-6" data-aos="fade-up" data-aos-delay="300">
-            <div class="card-custom rounded-4 bg-base shadow-effect">
-              <div class="card-custom-image rounded-4">
-                <img class="rounded-4" src="./assets/images/design-project/p2.png" alt="" />
-              </div>
-              <div class="card-custom-content p-4">
-                <h4>HMP and AKC Event</h4>
-                <p>Designing INSYS Fest 2023 Poster For HIMPRO Sistem Informasi UMK and Maid Cafe Poster for INARI
-                  Community</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-6" data-aos="fade-up">
-            <div class="card-custom rounded-4 bg-base shadow-effect">
-              <div class="card-custom-image rounded-4">
-                <img class="rounded-4" src="./assets/images/design-project/p3.png" alt="" />
-              </div>
-              <div class="card-custom-content p-4">
-                <h4>HMP Event</h4>
-                <p>Creating Seminar Prestasi Event Poster for HIMPRO Sistem Informasi UMK</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-6" data-aos="fade-up" data-aos-delay="300">
-            <div class="card-custom rounded-4 bg-base shadow-effect">
-              <div class="card-custom-image rounded-4">
-                <img class="rounded-4" src="./assets/images/design-project/p4.png" alt="" />
-              </div>
-              <div class="card-custom-content p-4">
-                <h4>HMP Event</h4>
-                <p>Creating Seminar MSIB Event Poster for HIMPRO Sistem Informasi UMK</p>
-              </div>
-            </div>
-          </div>
-        </div>
+      <img alt="Natasya Aditiya" class="portrait-fallback" fetchpriority="high" height="350" src="assets/images/card-profile.jpg" width="270"/>
+     </div>
+    </div>
+   </section>
+   <section aria-labelledby="about-title" class="section section-about" id="about">
+    <div class="wrap about-grid">
+     <div>
+      <p class="eyebrow">01 / PROFILE</p>
+      <h2 id="about-title">About me<span class="accent">.</span></h2>
+      <p class="about-intro">I’m Natasya Aditiya, an Information Systems graduate from Universitas Muria Kudus. I build software and work with databases, and I’m especially interested in what people’s feedback can tell us about the tools they use.</p>
+      <p>For my published research on the INFO BMKG app, I compared three machine learning methods for analyzing user sentiment. I’ve also led a game programming team and designed posters for student and community events.</p>
+      <div class="education">
+       <span class="education-symbol"><img src="assets/images/umk-logo.png" alt="Universitas Muria Kudus logo" width="40" height="40"/></span>
+       <div>
+        <span class="mono">2021 — 2025</span>
+        <h3>Bachelor of Information Systems</h3>
+        <p>Universitas Muria Kudus · GPA <strong>3.80 / 4.00</strong></p>
+       </div>
       </div>
-    </section>
-    <!-- //PROJECTS -->
-
-    <!-- publication -->
-    <section id="publication" class="full-height px-lg-5">
-      <div class="container">
-        <div class="row pb-4" data-aos="fade-up">
-          <div class="col-lg-8">
-            <h6 class="text-brand">Publication</h6>
-            <h1>My Recent Paper</h1>
-          </div>
-        </div>
-
-        <div class="row gy-4">
-          <div class="col-md-6" data-aos="fade-up">
-            <div class="bg-base p-4 rounded-4 shadow-effect h-100 d-flex flex-column justify-content-between">
-              <div>
-                <h4>SISTEMASI Journal - Sinta 3 Acreditation</h4>
-                <p class="text-brand mb-2">(2025)</p>
-                <p class="mb-0">
-                  Sentiment Analysis of Public Satisfaction with the
-                  ‘INFO BMKG' Application using Naive Bayes, SVM, and KNN
-                </p>
-              </div>
-              <div class="pt-3">
-                <a href="https://sistemasi.ftik.unisi.ac.id/index.php/stmsi/article/view/5223" target="_blank"
-                  class="link-custom">Click here to read !</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-6" data-aos="fade-up" data-aos-delay="300">
-            <div class="bg-base p-4 rounded-4 shadow-effect h-100 d-flex flex-column justify-content-between">
-              <div>
-                <h4>PROSISKO Journal - Sinta 5 Acreditation</h4>
-                <p class="text-brand mb-2">(2024)</p>
-                <p class="mb-0">
-                  ANALISIS GAME 2D “MONKEY BANANA SURVIVAL”
-                  SERTA PENGUJIAN MENGGUNAKAN METODE BLACKBOX
-                </p>
-              </div>
-              <div class="pt-3">
-                <a href="https://e-jurnal.lppmunsera.org/index.php/PROSISKO/article/view/8507" target="_blank"
-                  class="link-custom">Click here to read !</a>
-              </div>
-            </div>
-          </div>
-        </div>
+      <a class="text-link" href="#document">View certifications <span aria-hidden="true">↓</span></a>
+     </div>
+     <div class="skills-panel">
+      <p class="eyebrow">MY TOOLKIT</p>
+      <div>
+       <h3>Programming &amp; databases</h3>
+       <div class="tags">
+        <span><img class="brand-icon brand-php" width="22" height="22" alt="" src="assets/icons/toolkit/php.svg"/>PHP</span>
+        <span><img class="brand-icon brand-python" width="22" height="22" alt="" src="assets/icons/toolkit/python.svg"/>Python</span>
+        <span><img class="brand-icon brand-javascript" width="22" height="22" alt="" src="assets/icons/toolkit/javascript.svg"/>JavaScript</span>
+        <span><img class="brand-icon brand-java" width="22" height="22" alt="" src="assets/icons/toolkit/java.svg"/>Java</span>
+        <span><img class="brand-icon brand-html5" width="22" height="22" alt="" src="assets/icons/toolkit/html5.svg"/><img class="brand-icon brand-css3" width="22" height="22" alt="" src="assets/icons/toolkit/css3.svg"/>HTML &amp; CSS</span>
+        <span><img class="brand-icon brand-codeigniter" width="22" height="22" alt="" src="assets/icons/toolkit/codeigniter.svg"/>CodeIgniter</span>
+        <span><img class="brand-icon brand-mysql" width="22" height="22" alt="" src="assets/icons/toolkit/mysql.svg"/>MySQL</span>
+        <span><img class="brand-icon brand-oracle" width="22" height="22" alt="" src="assets/icons/toolkit/oracle.svg"/>Oracle SQL</span>
+       </div>
       </div>
-    </section>
-    <!-- //Publication -->
-
-    <!-- ABOUT -->
-    <section id="about" class="full-height px-lg-5">
-      <div class="container">
-        <div class="row pb-4" data-aos="fade-up">
-          <div class="col-lg-8">
-            <h6 class="text-brand">ABOUT</h6>
-            <h1>My Education</h1>
-          </div>
-        </div>
-
-        <div class="row gy-5">
-          <div class="col-lg-6">
-            <h3 class="mb-4" data-aos="fade-up" data-aos-delay="300" style="color: transparent">
-              Education
-            </h3>
-            <div class="row gy-4">
-              <div class="col-12" data-aos="fade-up" data-aos-delay="600">
-                <div class="bg-base p-4 rounded-4 shadow-effect">
-                  <h4>SD 4 Klaling</h4>
-                  <p class="text-brand mb-2">(2009 - 2015)</p>
-                  <p class="mb-0">
-                    Pribadi yang unik dan menarik. Memiliki kepribadian yang
-                    masih dalam tahap berkembang dan siap menyerap ilmu
-                    pengetahuan serta mengasah bakat dan kreativitas yang
-                    dimiliki.
-                  </p>
-                </div>
-              </div>
-
-              <div class="col-12" data-aos="fade-up" data-aos-delay="600">
-                <div class="bg-base p-4 rounded-4 shadow-effect">
-                  <h4>SMP 2 Jekulo Kudus</h4>
-                  <p class="text-brand mb-2">(2015 - 2018)</p>
-                  <p class="mb-0">
-                    Mengalami banyak perubahan dan penyesuaian. Sedang
-                    berusaha untuk menemukan identitas diri sendiri dan
-                    mengejar prestasi akademik yang lebih tinggi.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-6">
-            <h3 class="mb-4" data-aos="fade-up" data-aos-delay="300" style="color: transparent">
-              Education
-            </h3>
-            <div class="row gy-4">
-              <div class="col-12" data-aos="fade-up" data-aos-delay="600">
-                <div class="bg-base p-4 rounded-4 shadow-effect">
-                  <h4>SMA 1 Jekulo Kudus</h4>
-                  <p class="text-brand mb-2">Bahasa (2018 - 2021)</p>
-                  <p class="mb-0">
-                    Mempersiapkan diri untuk memasuki masa dewasa. Memiliki
-                    tekanan yang besar dalam hal prestasi akademik dan
-                    memikirkan masa depan sendiri
-                  </p>
-                </div>
-              </div>
-
-              <div class="col-12" data-aos="fade-up" data-aos-delay="600">
-                <div class="bg-base p-4 rounded-4 shadow-effect">
-                  <h4>Universitas Muria Kudus</h4>
-                  <p class="text-brand mb-2">
-                    Sistem Informasi (2021 - 2025)
-                  </p>
-                  <p class="mb-0">
-                    Mengembangkan diri sendiri menjadi pribadi yang lebih baik
-                    dan mengejar minat serta bakat yang secara lebih dalam.
-                    Seringkali dihadapkan pada banyak tugas, ujian, dan
-                    presentasi yang menuntut.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div>
+       <h3>Tools &amp; technical skills</h3>
+       <div class="tags">
+        <span><img class="brand-icon brand-git" width="22" height="22" alt="" src="assets/icons/toolkit/git.svg"/><img class="brand-icon brand-github" width="22" height="22" alt="" src="assets/icons/toolkit/github.svg"/>Git &amp; GitHub</span>
+        <span><img class="brand-icon brand-sqldeveloper" width="22" height="22" alt="" src="assets/icons/toolkit/sqldeveloper.svg"/>Oracle SQL Developer</span>
+        <span><i class="las la-project-diagram" aria-hidden="true"></i>System analysis</span>
+        <span><i class="las la-filter" aria-hidden="true"></i>Data preprocessing</span>
+        <span><img class="brand-icon brand-google" width="22" height="22" alt="" src="assets/icons/toolkit/google.svg"/>Google Workspace</span>
+        <span><img class="brand-icon brand-microsoft-icon" width="22" height="22" alt="" src="assets/icons/toolkit/microsoft-icon.svg"/>Microsoft 365</span>
+       </div>
       </div>
-    </section>
-    <!-- //ABOUT -->
-
-    <!-- DOCUMENT -->
-    <section id="document" class="full-height px-lg-5">
-      <div class="container">
-        <div class="row pb-4" data-aos="fade-up">
-          <div class="col-lg-8">
-            <h6 class="text-brand">DOCUMENT</h6>
-            <h1>Certificate</h1>
-          </div>
-        </div>
-
-        <div class="row gy-4">
-          <div class="col-md-6" data-aos="fade-up">
-            <div class="card-custom rounded-4 bg-base shadow-effect">
-              <div class="card-custom-image rounded-4">
-                <img class="rounded-4" src="./assets/images/sertif/ielpt.jpg" alt="" />
-              </div>
-              <div class="card-custom-content p-4">
-                <h4>IELPT (617 Score)</h4>
-                <p>UMK Language Center, didapatkan pada 29 July 2024</p>
-                <a href="https://drive.google.com/file/d/1HMu2JmoKR-oD7LNeYFTsTz4YiYBUGQNK/view?usp=sharing"
-                  target="_blank" class="link-custom">Read More</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-6" data-aos="fade-up">
-            <div class="card-custom rounded-4 bg-base shadow-effect">
-              <div class="card-custom-image rounded-4">
-                <img class="rounded-4" src="./assets/images/sertif/cefr.png" alt="" />
-              </div>
-              <div class="card-custom-content p-4">
-                <h4>EnglishScore CEFR B2</h4>
-                <p>British Council, didapatkan pada 01 April 2024</p>
-                <a href="https://drive.google.com/file/d/1NEU42sByItX-G0FWzRCL6oEecX31bAi3/view?usp=sharing"
-                  target="_blank" class="link-custom">Read More</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-6" data-aos="fade-up">
-            <div class="card-custom rounded-4 bg-base shadow-effect">
-              <div class="card-custom-image rounded-4">
-                <img class="rounded-4" src="./assets/images/sertif/msib.png" alt="" />
-              </div>
-              <div class="card-custom-content p-4">
-                <h4>MSIB Batch 5 Game Developer</h4>
-                <p>Infinite Learning, didapatkan pada 02 Januari 2024</p>
-                <a href="https://drive.google.com/file/d/12V_elYf16ByhbfG7twIlhY55XcoTcCVb/view?usp=sharing"
-                  target="_blank" class="link-custom">Read More</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-6" data-aos="fade-up">
-            <div class="card-custom rounded-4 bg-base shadow-effect">
-              <div class="card-custom-image rounded-4">
-                <img class="rounded-4" src="./assets/images/sertif/mos.png" alt="" />
-              </div>
-              <div class="card-custom-content p-4">
-                <h4>Microsoft Office Specialist</h4>
-                <p>Microsoft, didapatkan pada 13 Maret 2024</p>
-                <a href="https://drive.google.com/file/d/1VHMf6qfvG6ezt2N_7MYg2AW9-tJo3J-P/view?usp=sharing"
-                  target="_blank" class="link-custom">Read More</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-6" data-aos="fade-up">
-            <div class="card-custom rounded-4 bg-base shadow-effect">
-              <div class="card-custom-image rounded-4">
-                <img class="rounded-4" src="./assets/images/sertif/sql.png" alt="" />
-              </div>
-              <div class="card-custom-content p-4">
-                <h4>Belajar Dasar Structured Query Language (SQL)</h4>
-                <p>Dicoding, didapatkan pada 24 Januari 2024</p>
-                <a href="https://drive.google.com/file/d/1CGaCY3AD3GEutJee705qeMYqEuFTywL1/view?usp=sharing"
-                  target="_blank" class="link-custom">Read More</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-6" data-aos="fade-up">
-            <div class="card-custom rounded-4 bg-base shadow-effect">
-              <div class="card-custom-image rounded-4">
-                <img class="rounded-4" src="./assets/images/sertif/datascience.png" alt="" />
-              </div>
-              <div class="card-custom-content p-4">
-                <h4>Belajar Data Science</h4>
-                <p>Dicoding, didapatkan pada 21 Januari 2024</p>
-                <a href="https://drive.google.com/file/d/1CFpmZLKZnaxk-VqxiaXlUaEHMBvXCc0X/view?usp=sharing"
-                  target="_blank" class="link-custom">Read More</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-6" data-aos="fade-up">
-            <div class="card-custom rounded-4 bg-base shadow-effect">
-              <div class="card-custom-image rounded-4">
-                <img class="rounded-4" src="./assets/images/sertif/manpro.png" alt="" />
-              </div>
-              <div class="card-custom-content p-4">
-                <h4>Belajar Dasar Manajemen Proyek</h4>
-                <p>Dicoding, didapatkan pada 24 Desember 2023</p>
-                <a href="https://drive.google.com/file/d/1C9LpOz9svFwv34z_teplN99G9MJcfZHb/view?usp=sharing"
-                  target="_blank" class="link-custom">Read More</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-6" data-aos="fade-up" data-aos-delay="300">
-            <div class="card-custom rounded-4 bg-base shadow-effect">
-              <div class="card-custom-image rounded-4">
-                <img class="rounded-4" src="./assets/images/sertif/awsdasar.png" alt="" />
-              </div>
-              <div class="card-custom-content p-4">
-                <h4>Cloud Practitioner Essentials</h4>
-                <p>Dicoding, didapatkan pada 22 Oktober 2021</p>
-                <a href="https://drive.google.com/file/d/1CJ6mSbRxE5M-zHQVw_DlksjUmxNGqP86/view?usp=sharing"
-                  target="_blank" class="link-custom">Read More</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-6" data-aos="fade-up">
-            <div class="card-custom rounded-4 bg-base shadow-effect">
-              <div class="card-custom-image rounded-4">
-                <img class="rounded-4" src="./assets/images/sertif/grasshoper.png" alt="" />
-              </div>
-              <div class="card-custom-content p-4">
-                <h4>Intro to Webpages</h4>
-                <p>Grasshopper, didapatkan pada 24 April 2020</p>
-                <a href="#" class="link-custom">Read More</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-6" data-aos="fade-up" data-aos-delay="300">
-            <div class="card-custom rounded-4 bg-base shadow-effect">
-              <div class="card-custom-image rounded-4">
-                <img class="rounded-4" src="./assets/images/sertif/dasarweb.png" alt="" />
-              </div>
-              <div class="card-custom-content p-4">
-                <h4>Belajar Dasar Pemrograman Web</h4>
-                <p>Dicoding, didapatkan pada 02 Februari 2022</p>
-                <a href="https://drive.google.com/file/d/1CBlXltATJ1rFJpZK7gzL7dU5VHH9PAEW/view?usp=sharing"
-                  target="_blank" class="link-custom">Read More</a>
-              </div>
-            </div>
-          </div>
-
-        </div>
+      <div>
+       <h3>Design &amp; multimedia</h3>
+       <div class="tags">
+        <span><img class="brand-icon brand-photoshop" width="22" height="22" alt="" src="assets/icons/toolkit/photoshop.svg"/>Photoshop</span>
+        <span><img class="brand-icon brand-illustrator" width="22" height="22" alt="" src="assets/icons/toolkit/illustrator.svg"/>Illustrator</span>
+        <span><img class="brand-icon brand-coreldraw" width="22" height="22" alt="" src="assets/icons/toolkit/coreldraw.ico"/>CorelDRAW</span>
+        <span><img class="brand-icon brand-adobe-premiere" width="22" height="22" alt="" src="assets/icons/toolkit/adobe-premiere.svg"/>Premiere Pro</span>
+        <span><img class="brand-icon brand-canva" width="22" height="22" alt="" src="assets/icons/toolkit/canva.svg"/>Canva</span>
+        <span><img class="brand-icon brand-capcut" width="22" height="22" alt="" src="assets/icons/toolkit/capcut.ico"/>CapCut</span>
+       </div>
       </div>
-    </section>
-    <!-- //PORTOFOLIO -->
+     </div>
+    </div>
+   </section>
+   <section aria-labelledby="experience-title" class="section wrap" id="experience">
+    <div class="section-heading">
+     <div>
+      <p class="eyebrow">02 / CAREER</p>
+      <h2 id="experience-title">Experience<span class="accent">.</span></h2>
+     </div>
 
-    <!-- CONTACT -->
-    <section id="contact" class="full-height px-lg-5">
-      <div class="container">
-        <div class="row justify-content-center text-center">
-          <div class="col-lg-8 pb-4" data-aos="fade-up">
-            <h6 class="text-brand">CONTACT</h6>
-            <h1>Interested in working together? Let's talk</h1>
-          </div>
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="300">
-            <form action="#" class="row g-lg-3 gy-3">
-              <div class="form-group col-md-6">
-              </div>
-              <div class="social-icons">
-                <div class="row justify-content-center fs-5 text-center">
-                  <div class="col-md-4 pb-5">
-                    <a href="https://www.instagram.com/nth.adtya/"><img src="assets/images/ig.png" alt=""></i></a>
-                    <p>@nth.adtya</p>
-                  </div>
-                  <div class="col-md-4 pb-5">
-                    <a href="https://github.com/Lucifwr233"><img src="assets/images/git.png" alt=""></i></a>
-                    <p>Lucifwrr233</p>
-                  </div>
-                  <div class="col-md-4 pb-5">
-                    <a href="https://www.dicoding.com/users/nthadtya"><img src="assets/images/dicoding.png"
-                        alt=""></i></a>
-                    <p>nthadtya</p>
-                  </div>
-                  <div class="col-md-4 pb-5">
-                    <a href="https://www.linkedin.com/in/natasya-aditiya/"><img src="assets/images/linkedin.png "
-                        alt=""></i></a>
-                    <p>natasya-aditiya</p>
-                  </div>
-                </div>
-              </div>
-    </section>
-    <!-- //CONTACT -->
-
-    <!-- FOOTER -->
-    <footer class="py-5 px-lg-5">
-      <div class="container">
-        <div class="row gy-4 justify-content-center">
-          <div class="col-auto">
-            <p>
-              Built with ♥ by
-              <a href="#" class="fw-bold"> nth.adtya </a> using bootstrap
-            </p>
-          </div>
-        </div>
+    </div>
+    <article class="experience-feature">
+     <div class="experience-header">
+      <div>
+       <p class="eyebrow">CURRENT ROLE</p>
+       <h3>ERP Development</h3>
+       <p class="company">PT Pungkook Indonesia One <span>· Grobogan, Indonesia</span></p>
       </div>
-    </footer>
-    <!-- //FOOTER -->
+      <span class="date mono">NOV 2025 — PRESENT</span>
+     </div>
+     <p class="experience-intro">Developing, maintaining, and debugging internal ERP systems, while collaborating with international management and technical teams.</p>
+     <div class="contribution-grid">
+      <div>
+       <span aria-hidden="true" class="contribution-icon">↔</span>
+       <h4>Customs integration</h4>
+       <p>Integrated CEISA Host-to-Host APIs with the company ERP for BC 3.0, 2.7, 2.3, 2.6.1, and 2.6.2 customs modules.</p>
+      </div>
+      <div>
+       <span aria-hidden="true" class="contribution-icon">▦</span>
+       <h4>Connected operations</h4>
+       <p>Developed and maintained an internal booking system for vehicles, meals, dormitories, visas, and travel tickets, with automated email notifications.</p>
+      </div>
+      <div>
+       <span aria-hidden="true" class="contribution-icon">⌗</span>
+       <h4>Camera-based scanning</h4>
+       <p>Enhanced carton weighing workflows by replacing manual USB barcode scanning with a camera-based solution using YOLO object detection.</p>
+      </div>
+     </div>
+     <div class="tags">
+      <span>ERP systems</span>
+      <span>CEISA H2H API</span>
+      <span>SQL databases</span>
+      <span>YOLO</span>
+      <span>System maintenance</span>
+     </div>
+    </article>
+    <div class="experience-secondary">
+     <article>
+      <span class="date mono">FEB — MAR 2024</span>
+      <h3>IT Intern</h3>
+      <p class="company">RSU Nurussyifa Kudus</p>
+      <p>Supported software development as an assistant programmer, resolved hardware and software issues, and helped digitize medical records with care for accuracy and confidentiality.</p>
+     </article>
+     <article>
+      <span class="date mono">AUG — DEC 2023</span>
+      <h3>Lead Game Programmer</h3>
+      <p class="company">Infinite Learning · MSIB Batch 5</p>
+      <p>Led the ICCxFivefinity programming team in developing Monkey Banana Survival, combining programming, teamwork, and creative problem solving.</p>
+      <a class="text-link" href="#games">Explore the game <span aria-hidden="true">↘</span></a>
+     </article>
+    </div>
+   </section>
+   <section aria-labelledby="work-title" class="section section-work" id="work">
+    <div class="wrap">
+     <div class="section-heading">
+      <div>
+       <p class="eyebrow">03 / SELECTED WORK</p>
+       <h2 id="work-title">Projects<span class="accent">.</span></h2>
+      </div>
+      <div class="choices" role="group" aria-label="Filter projects" hidden>
+       <button type="button" data-filter="featured">Featured</button>
+       <button type="button" data-filter="web">Web</button>
+       <button type="button" data-filter="games">Games</button>
+       <button type="button" data-filter="design">Design</button>
+      </div>
+     </div>
+     <div class="projects-grid">
+      <article class="project-card" data-category="web" data-featured>
+       <a aria-label="View live project: MBG Nutrition Portal" class="project-image" href="https://script.google.com/macros/s/AKfycby39Krv7VX9cvBq8WIiiNxrr-J0KeAnOMlJ6pDFw7S_iKogv4neDURJRklzqwAgUHwN/exec" rel="noopener noreferrer" target="_blank"><img alt="MBG Nutrition Portal project preview" height="600" loading="lazy" src="./assets/images/mbg-glentengan.png" width="960"/><span aria-hidden="true" class="image-arrow">↗</span></a>
+       <div class="project-body">
+<h3>MBG Nutrition Portal</h3>
+        <p>Built a web app for the National Free Nutritious Meal Program, bringing public nutrition information, kitchen management, and dynamic QR codes into one portal.</p>
+        <div class="tags">
+         <span>Google Apps Script</span>
+         <span>Web application</span>
+        </div>
+        <a class="text-link" href="https://script.google.com/macros/s/AKfycby39Krv7VX9cvBq8WIiiNxrr-J0KeAnOMlJ6pDFw7S_iKogv4neDURJRklzqwAgUHwN/exec" rel="noopener noreferrer" target="_blank">View live project <span aria-hidden="true">↗</span></a>
+       </div>
+      </article>
+      <article id="games" class="project-card" data-category="games" data-featured>
+       <a aria-label="Play on itch.io: Monkey Banana Survival" class="project-image" href="https://iicteam.itch.io/monkey-bananas-survival" rel="noopener noreferrer" target="_blank"><img alt="Monkey Banana Survival project preview" height="600" loading="lazy" src="./assets/images/monkey(compressed).jpg" width="960"/><span aria-hidden="true" class="image-arrow">↗</span></a>
+       <div class="project-body">
+<h3>Monkey Banana Survival</h3>
+        <p>Led the ICCxFivefinity programming team to develop a 2D survival platformer following Kora’s journey. Created during Infinite Learning’s MSIB game development program.</p>
+        <div class="tags">
+         <span>Lead programmer</span>
+         <span>2D game</span>
+        </div>
+        <a class="text-link" href="https://iicteam.itch.io/monkey-bananas-survival" rel="noopener noreferrer" target="_blank">Play on itch.io <span aria-hidden="true">↗</span></a>
+       </div>
+      </article>
+      <article class="project-card" data-category="web" data-featured>
+       <a aria-label="Visit website: INDI.id" class="project-image" href="https://indiid.netlify.app/" rel="noopener noreferrer" target="_blank"><img alt="INDI.id project preview" height="600" loading="lazy" src="./assets/images/indi.png" width="960"/><span aria-hidden="true" class="image-arrow">↗</span></a>
+       <div class="project-body">
+<h3>INDI.id</h3>
+        <p>Contributed as a programmer to a web project focused on disability and sexual violence prevention.</p>
+        <div class="tags">
+         <span>Web development</span>
+         <span>Social impact</span>
+        </div>
+        <a class="text-link" href="https://indiid.netlify.app/" rel="noopener noreferrer" target="_blank">Visit website <span aria-hidden="true">↗</span></a>
+       </div>
+      </article>
+      <article class="mini-project" data-category="web">
+        <img alt="The Titip Store preview" height="300" loading="lazy" src="./assets/images/thetitipstore.png" width="480"/>
+        <div>
+         <h3>The Titip Store</h3>
+         <p>A storefront website for a consignment business.</p>
+         <a class="text-link" href="https://thetitipstore.netlify.app/" rel="noopener noreferrer" target="_blank">View project <span aria-hidden="true">↗</span></a>
+        </div>
+       </article>
+       <article class="mini-project" data-category="web">
+        <img alt="Simple Calculator preview" height="300" loading="lazy" src="./assets/images/calculator.png" width="480"/>
+        <div>
+         <h3>Simple Calculator</h3>
+         <p>A browser calculator with calculation history.</p>
+         <a class="text-link" href="https://calculatorsimple1.netlify.app/" rel="noopener noreferrer" target="_blank">View project <span aria-hidden="true">↗</span></a>
+        </div>
+       </article>
+       <article class="mini-project" data-category="web">
+        <img alt="Social Credit Generator preview" height="300" loading="lazy" src="./assets/images/socialcredit.png" width="480"/>
+        <div>
+         <h3>Social Credit Generator</h3>
+         <p>A playful browser experiment.</p>
+         <a class="text-link" href="https://socialcreditgenerator.netlify.app/" rel="noopener noreferrer" target="_blank">View project <span aria-hidden="true">↗</span></a>
+        </div>
+       </article>
+
+     <button aria-label="Enlarge KKN community campaign" class="design-item" data-category="design" data-caption="KKN community campaign — Instagram Feed Design For KKN Tematik Bulung Cangkring" data-image="./assets/images/design-project/p6.png" type="button"><span class="design-image"><img alt="KKN community campaign graphic design" height="600" loading="lazy" src="./assets/images/design-project/p6.png" width="700"/><span aria-hidden="true">↗</span></span><span class="design-title">KKN community campaign</span><span class="design-type">Social media &amp; event design</span></button>
+     <button aria-label="Enlarge HIMPRO organization introduction" class="design-item" data-category="design" data-caption="HIMPRO organization introduction — Structure Design Feed For HIMPRO Sistem Informasi UMK 2024" data-image="./assets/images/design-project/p5.png" type="button"><span class="design-image"><img alt="HIMPRO organization introduction graphic design" height="600" loading="lazy" src="./assets/images/design-project/p5.png" width="700"/><span aria-hidden="true">↗</span></span><span class="design-title">HIMPRO organization introduction</span><span class="design-type">Social media &amp; event design</span></button>
+     <button aria-label="Enlarge AKC community events" class="design-item" data-category="design" data-caption="AKC community events — Gathering Event and Buka Bersama Event for AKC Community" data-image="./assets/images/design-project/p1.png" type="button"><span class="design-image"><img alt="AKC community events graphic design" height="600" loading="lazy" src="./assets/images/design-project/p1.png" width="700"/><span aria-hidden="true">↗</span></span><span class="design-title">AKC community events</span><span class="design-type">Social media &amp; event design</span></button>
+     <button aria-label="Enlarge INSYS Fest &amp; INARI events" class="design-item" data-category="design" data-caption="INSYS Fest &amp; INARI events — Designing INSYS Fest 2023 Poster For HIMPRO Sistem Informasi UMK and Maid Cafe Poster for INARI
+                  Community" data-image="./assets/images/design-project/p2.png" type="button"><span class="design-image"><img alt="INSYS Fest &amp; INARI events graphic design" height="600" loading="lazy" src="./assets/images/design-project/p2.png" width="700"/><span aria-hidden="true">↗</span></span><span class="design-title">INSYS Fest &amp; INARI events</span><span class="design-type">Social media &amp; event design</span></button>
+     <button aria-label="Enlarge Seminar Prestasi" class="design-item" data-category="design" data-caption="Seminar Prestasi — Creating Seminar Prestasi Event Poster for HIMPRO Sistem Informasi UMK" data-image="./assets/images/design-project/p3.png" type="button"><span class="design-image"><img alt="Seminar Prestasi graphic design" height="600" loading="lazy" src="./assets/images/design-project/p3.png" width="700"/><span aria-hidden="true">↗</span></span><span class="design-title">Seminar Prestasi</span><span class="design-type">Social media &amp; event design</span></button>
+     <button aria-label="Enlarge MSIB seminar" class="design-item" data-category="design" data-caption="MSIB seminar — Creating Seminar MSIB Event Poster for HIMPRO Sistem Informasi UMK" data-image="./assets/images/design-project/p4.png" type="button"><span class="design-image"><img alt="MSIB seminar graphic design" height="600" loading="lazy" src="./assets/images/design-project/p4.png" width="700"/><span aria-hidden="true">↗</span></span><span class="design-title">MSIB seminar</span><span class="design-type">Social media &amp; event design</span></button>
+     </div>
+     <aside id="github-activity" class="activity" aria-labelledby="activity-title">
+      <div class="activity-heading">
+       <h3 id="activity-title"><img class="social-github" src="assets/icons/toolkit/github.svg" alt="" width="26" height="26"/> GitHub activity</h3>
+       <select id="activity-year" aria-label="Contribution period" hidden></select>
+      </div>
+      <div id="activity-content" hidden>
+       <p id="activity-total" aria-live="polite"></p>
+       <div class="calendar-window">
+        <div class="calendar" role="group" aria-label="Daily contributions. Use arrow keys to explore dates."></div>
+       </div>
+       <div class="activity-footer">
+        <span id="activity-date"></span>
+        <div class="activity-scale" aria-hidden="true">Less <i></i><i data-level="1"></i><i data-level="2"></i><i data-level="3"></i><i data-level="4"></i> More</div>
+       </div>
+      </div>
+      <a class="text-link" href="https://github.com/Lucifwr233" target="_blank" rel="noopener noreferrer">View @Lucifwr233 on GitHub <span aria-hidden="true">&nearr;</span></a>
+      <div id="activity-tip" hidden></div>
+     </aside>
+    </div>
+   </section>
+   <section class="section wrap" id="achievements" aria-labelledby="achievements-title">
+    <div class="section-heading">
+     <div>
+      <p class="eyebrow">04 / RESEARCH &amp; LEARNING</p>
+      <h2 id="achievements-title">Achievements<span class="accent">.</span></h2>
+     </div>
+     <div class="choices" role="tablist" aria-label="Achievements" hidden>
+      <button type="button" role="tab" id="papers-tab" aria-controls="publication">Publications</button>
+      <button type="button" role="tab" id="certs-tab" aria-controls="document">Certifications</button>
+     </div>
+    </div>
+    <div id="publication" class="research-grid" role="tabpanel" aria-labelledby="papers-tab">
+     <article class="research-card">
+      <div class="research-meta">
+       <span class="badge">SINTA 3</span>
+       <span class="mono">2025</span>
+      </div>
+      <h3>Sentiment Analysis of Public Satisfaction with the ‘INFO BMKG’ Application</h3>
+      <p>Comparing Naive Bayes, SVM, and KNN for sentiment analysis.</p>
+      <div class="research-footer">
+       <span>SISTEMASI Journal</span>
+       <a class="text-link" href="https://sistemasi.ftik.unisi.ac.id/index.php/stmsi/article/view/5223" rel="noopener noreferrer" target="_blank">Read paper <span aria-hidden="true">↗</span></a>
+      </div>
+     </article>
+     <article class="research-card">
+      <div class="research-meta">
+       <span class="badge">SINTA 5</span>
+       <span class="mono">2024</span>
+      </div>
+      <h3>Analisis Game 2D “Monkey Banana Survival” serta Pengujian Menggunakan Metode Blackbox</h3>
+      <p>Analyzing a 2D game and testing its functionality with black-box testing.</p>
+      <div class="research-footer">
+       <span>PROSISKO Journal</span>
+       <a class="text-link" href="https://e-jurnal.lppmunsera.org/index.php/PROSISKO/article/view/8507" rel="noopener noreferrer" target="_blank">Read paper <span aria-hidden="true">↗</span></a>
+      </div>
+     </article>
+    </div>
+    <div id="document" role="tabpanel" aria-labelledby="certs-tab">
+     <ul class="credential-list">
+      <li>
+      <span><span class="credential-issuer mono">Infinite Learning</span><strong>Game Development · MSIB Batch 5</strong></span>
+      <a class="credential-link" href="https://drive.google.com/file/d/12V_elYf16ByhbfG7twIlhY55XcoTcCVb/view?usp=sharing" rel="noopener noreferrer" target="_blank">View credential <span aria-hidden="true">↗</span></a>
+     </li>
+<li>
+      <span><span class="credential-issuer mono">Microsoft</span><strong>Microsoft Office Specialist</strong></span>
+      <a class="credential-link" href="https://drive.google.com/file/d/1VHMf6qfvG6ezt2N_7MYg2AW9-tJo3J-P/view?usp=sharing" rel="noopener noreferrer" target="_blank">View credential <span aria-hidden="true">↗</span></a>
+     </li>
+<li>
+      <span><span class="credential-issuer mono">British Council</span><strong>EnglishScore CEFR B2</strong></span>
+      <a class="credential-link" href="https://drive.google.com/file/d/1NEU42sByItX-G0FWzRCL6oEecX31bAi3/view?usp=sharing" rel="noopener noreferrer" target="_blank">View credential <span aria-hidden="true">↗</span></a>
+     </li>
+<li>
+      <span><span class="credential-issuer mono">UMK Language Center</span><strong>IELPT · Score 617</strong></span>
+      <a class="credential-link" href="https://drive.google.com/file/d/1HMu2JmoKR-oD7LNeYFTsTz4YiYBUGQNK/view?usp=sharing" rel="noopener noreferrer" target="_blank">View credential <span aria-hidden="true">↗</span></a>
+     </li>
+<li>
+       <span><span class="credential-issuer mono">Dicoding</span><strong>Belajar Dasar Structured Query Language (SQL)</strong></span>
+       <a class="credential-link" href="https://drive.google.com/file/d/1CGaCY3AD3GEutJee705qeMYqEuFTywL1/view?usp=sharing" rel="noopener noreferrer" target="_blank">View credential <span aria-hidden="true">↗</span></a>
+      </li>
+<li>
+       <span><span class="credential-issuer mono">Dicoding</span><strong>Belajar Data Science</strong></span>
+       <a class="credential-link" href="https://drive.google.com/file/d/1CFpmZLKZnaxk-VqxiaXlUaEHMBvXCc0X/view?usp=sharing" rel="noopener noreferrer" target="_blank">View credential <span aria-hidden="true">↗</span></a>
+      </li>
+<li>
+       <span><span class="credential-issuer mono">Dicoding</span><strong>Belajar Dasar Manajemen Proyek</strong></span>
+       <a class="credential-link" href="https://drive.google.com/file/d/1C9LpOz9svFwv34z_teplN99G9MJcfZHb/view?usp=sharing" rel="noopener noreferrer" target="_blank">View credential <span aria-hidden="true">↗</span></a>
+      </li>
+<li>
+       <span><span class="credential-issuer mono">Dicoding</span><strong>Cloud Practitioner Essentials</strong></span>
+       <a class="credential-link" href="https://drive.google.com/file/d/1CJ6mSbRxE5M-zHQVw_DlksjUmxNGqP86/view?usp=sharing" rel="noopener noreferrer" target="_blank">View credential <span aria-hidden="true">↗</span></a>
+      </li>
+<li>
+       <span><span class="credential-issuer mono">Dicoding</span><strong>Belajar Dasar Pemrograman Web</strong></span>
+       <a class="credential-link" href="https://drive.google.com/file/d/1CBlXltATJ1rFJpZK7gzL7dU5VHH9PAEW/view?usp=sharing" rel="noopener noreferrer" target="_blank">View credential <span aria-hidden="true">↗</span></a>
+      </li>
+<li>
+       <span><span class="credential-issuer mono">Grasshopper</span><strong>Intro to Webpages</strong></span>
+       <a class="credential-link" href="./assets/images/sertif/grasshoper.png" rel="noopener noreferrer" target="_blank">View credential <span aria-hidden="true">↗</span></a>
+      </li>
+     </ul>
+    </div>
+   </section>
+   <section aria-labelledby="contact-title" class="contact-section wrap" id="contact">
+     <p class="eyebrow"><span class="status-dot"></span> 05 / CONTACT</p>
+    <div class="contact-panel">
+     <h2 id="contact-title">Get in <span>touch.</span></h2>
+     <p>Want to talk about a project, an opportunity, or a good idea?<br/> I’d be happy to hear from you.</p>
+     <a class="button button-primary" href="mailto:naditiya233@gmail.com">Say hello <i class="las la-envelope" aria-hidden="true"></i></a>
+     <!-- <a class="contact-email" href="mailto:naditiya233@gmail.com">naditiya233@gmail.com</a> -->
+     <div class="contact-socials">
+      <a class="text-link" href="https://www.linkedin.com/in/natasya-aditiya/" rel="noopener noreferrer" target="_blank"><img class="social-linkedin" width="22" height="22" alt="" src="assets/icons/linkedin-icon.svg"/> LinkedIn</a>
+      <a class="text-link" href="https://github.com/Lucifwr233" rel="noopener noreferrer" target="_blank"><img class="social-github" width="22" height="22" alt="" src="assets/icons/toolkit/github.svg"/> GitHub</a>
+      <a class="text-link" href="https://www.instagram.com/nth.adtya/" rel="noopener noreferrer" target="_blank"><img class="social-instagram" width="22" height="22" alt="" src="assets/icons/instagram-icon.svg"/> Instagram</a>
+     </div>
+    </div>
+   </section>
+  </main>
+  <footer class="site-footer wrap">
+   <p>Designed &amp; built by Natasya Aditiya.</p>
+   <span class="sling-button">
+    <svg class="sling-button__fx" viewBox="-40 -40 80 80" aria-hidden="true">
+     <circle class="sling-button__well" r="35"/>
+     <path class="sling-button__band"/>
+     <path class="sling-button__band sling-button__band--hot"/>
+     <circle class="sling-button__arc" r="35" pathLength="1" stroke-dasharray="0 1"/>
+    </svg>
+    <span class="sling-button__move">
+     <a class="sling-button__pad" draggable="false" href="#home" aria-label="Back to top" aria-describedby="sling-hint">
+      <span class="sling-button__face"><span class="sling-button__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m5 10 7-7 7 7M12 3v18"/></svg></span></span>
+     </a>
+    </span>
+    <span id="sling-hint" class="sling-button__sr">Click or press Enter to return to the top. You can also pull down and release, or press Escape to cancel.</span>
+   </span>
+  </footer>
+  <div class="gooey-nav-wrapper" id="gooey-nav-container">
+   <nav aria-label="Main navigation" class="fallback-nav">
+    <a href="#home" data-icon="home">Home</a>
+    <a href="#about" data-icon="user">About</a>
+    <a href="#experience" data-icon="briefcase">Experience</a>
+    <a href="#work" data-icon="laptop-code">Projects</a>
+    <a href="#achievements" data-icon="award">Achievements</a>
+    <a href="#contact" data-icon="envelope">Contact</a>
+   </nav>
   </div>
-  <!-- //CONTENT WRAPPER -->
-
-  <script src="./assets/js/bootstrap.bundle.min.js"></script>
-  <script src="./assets/js/aos.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
-  <script src="./assets/js/profile-image.js"></script>
-  <script src="./assets/js/Lanyard.js"></script>
-  <script src="./assets/js/GooeyNav.js"></script>
-  <script src="./assets/js/main.js"></script>
-</body>
-
+  <dialog aria-labelledby="design-dialog-caption" id="design-dialog">
+   <div class="dialog-toolbar">
+    <p id="design-dialog-caption"></p>
+    <button aria-label="Close image preview" class="dialog-close" type="button">×</button>
+   </div>
+   <img alt="" id="design-dialog-image"/>
+  </dialog>
+ </body>
 </html>
